@@ -1,4 +1,6 @@
-
+ Java
+        uses: actions/setup-java@v4
+        with:
 name: Gerar APK BRAD IPTV PLUS
 
 on:
@@ -15,9 +17,7 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v4
 
-      - name: Configurar Java
-        uses: actions/setup-java@v4
-        with:
+      - name: Configurar
           distribution: temurin
           java-version: '17'
 
