@@ -1,0 +1,46 @@
+name: Gerar APK BRAD IPTV PLUS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Verificar arquivos
+        run: |
+          find app/src/main -type f
+          echo "Verificando arquivos do aplicativo"
+
+      - name: Gerar APK
+        run: gradle clean :app:assembleDebug --stacktrace
+
+      - name: Conferir APK
+        run: |
+          ls -lh app/build/outputs/apk/debug/
+          unzip -l app/build/outputs/apk/debug/app-debug.apk
+          unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -E 'classes.dex'
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BRAD-IPTV-PLUS-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
